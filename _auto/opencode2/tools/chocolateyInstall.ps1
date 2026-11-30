@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 
 $packageName = 'opencode2'
-$url64 = 'https://github.com/anomalyco/opencode/releases/download/v2.3.2/opencode-windows-x64.zip'
-$checksum64 = '8ad59f1992a0594d8bd72b5ed3be1f5bfffcd9d1756853eec7e5d3141c25be1f'
+$url64 = 'https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-windows-x64.zip'
+$checksum64 = '4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d'
 $checksumType64 = 'sha256'
 
 $architecture = $env:PROCESSOR_ARCHITEW6432

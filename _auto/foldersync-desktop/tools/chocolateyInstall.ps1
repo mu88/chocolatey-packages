@@ -1,11 +1,11 @@
 $ErrorActionPreference = "Stop"
 
 $packageName  = 'foldersync-desktop'
-$url64        = 'https://github.com/tacitdynamics/foldersync-desktop-production/releases/download/2.15.0/foldersync-desktop-2.15.0.x64.msix'
+$url64        = 'https://github.com/tacitdynamics/foldersync-desktop-production/releases/download/2.17.0/foldersync-desktop-2.17.0.x64.msix'
 $toolsDir     = $(Split-Path -parent $MyInvocation.MyCommand.Definition)
 $fileName     = Split-Path -Path $url64 -Leaf
 $fileFullPath = Join-Path $toolsDir $fileName
-$checksum     = '11ed70db843f6ffc1c59f835448404a4db38053943fe6496f71ef1d29ce3f51c'
+$checksum     = 'ded7f098f3b4b38ff09ccd561ed3bc9acc28fa0ba26ab28f493011994b3f7170'
 $checksumType = 'sha256'
 
 # Download installer package and verify checksum

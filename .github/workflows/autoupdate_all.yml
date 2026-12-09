@@ -2,7 +2,7 @@ name: Choco Auto Update
 
 on:
   schedule:
-    - cron:  '0 0 * * 1' # temporarily, run less often since Chocolatey moderation/approval is currently very slow
+    - cron:  '0 0 * * 1,3,5' # temporarily, run less often since Chocolatey moderation/approval is currently very slow
   push:
     # Renovate here uses automergeType "branch": it pushes commits directly to renovate/* branches
     # (never opens a pull request), so push - not pull_request - is the correct dry-run validation trigger.

@@ -1,10 +1,13 @@
 $ErrorActionPreference = 'Stop'
 
-Uninstall-BinFile -Name 'opencode2'
-
 $installDir = Join-Path (Get-ToolsLocation) 'OpenCode2'
 $executablePath = Join-Path $installDir 'opencode.exe'
 $shimMarker = Join-Path $installDir 'opencode-shim.installed'
+
+. (Join-Path $PSScriptRoot 'Stop-OpenCodeProcess.ps1')
+Stop-OpenCodeProcess -ExecutablePath $executablePath
+
+Uninstall-BinFile -Name 'opencode2'
 if (Test-Path -LiteralPath $shimMarker -PathType Leaf) {
     Uninstall-BinFile -Name 'opencode'
     Remove-Item -LiteralPath $shimMarker

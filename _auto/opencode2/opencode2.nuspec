@@ -22,7 +22,7 @@ Package parameters:
 
 Separate commands do not isolate user data: OpenCode 1 and 2 share configuration locations, and OpenCode 2 can migrate terminal settings to cli.json on first launch. The OpenCode project recommends removing a package-managed V1 installation before installing V2. Back up your V1 setup and read https://opencode.ai/v2/docs/migrate-v1 before migrating.
 
-Use Chocolatey to update this package. The standard x64 release requires a compatible processor.</description>
+Use Chocolatey to update this package. Upgrades and uninstalls terminate running instances from this package after a 10-second warning; press Ctrl+C to cancel. The standard x64 release requires a compatible processor.</description>
     <releaseNotes>https://github.com/anomalyco/opencode/releases</releaseNotes>
   </metadata>
   <files>

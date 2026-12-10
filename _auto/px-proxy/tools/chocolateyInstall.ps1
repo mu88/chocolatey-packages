@@ -9,6 +9,7 @@ $packageParameters = Get-PackageParameters
 $installSystemWide = $false
 $enableStartup = $false
 $startupUser = "$env:USERDOMAIN\$env:USERNAME"
+$startupArguments = ''
 
 if ($packageParameters.ContainsKey('SystemWide')) {
     $installSystemWide = $true
@@ -20,6 +21,10 @@ if ($packageParameters.ContainsKey('Startup')) {
 
 if ($packageParameters.ContainsKey('User')) {
     $startupUser = $packageParameters['User']
+}
+
+if ($packageParameters.ContainsKey('StartupArguments')) {
+    $startupArguments = $packageParameters['StartupArguments']
 }
 
 $toolsLocation = Get-ToolsLocation
@@ -77,6 +82,10 @@ if ($enableStartup) {
         -RestartCount 3 `
         -RestartInterval (New-TimeSpan -Minutes 1)
 
-    $taskAction = New-ScheduledTaskAction -Execute $pxwExe
+    $taskAction = if ($startupArguments) {
+        New-ScheduledTaskAction -Execute $pxwExe -Argument $startupArguments
+    } else {
+        New-ScheduledTaskAction -Execute $pxwExe
+    }
     Register-ScheduledTask -TaskName $mainTaskName -Action $taskAction -Trigger $startupTrigger -Principal $startupPrincipal -Settings $taskSettings -Force | Out-Null
 }

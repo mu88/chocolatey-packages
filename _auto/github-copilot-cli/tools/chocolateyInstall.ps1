@@ -3,8 +3,8 @@ $ErrorActionPreference = "Stop"
 $packageName   = 'github-copilot-cli'
 $toolsDir      = Get-ToolsLocation
 $installDir    = Join-Path $toolsDir 'GitHubCopilotCLI'
-$url64         = 'https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-win32-x64.zip'
-$checksum64    = '04cb1eaab708679cc5e5668b3e1f91f5a087091237ec00b0813fd8bbdb60553c'
+$url64         = 'https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-win32-x64.zip'
+$checksum64    = 'a37d5c64173a389b78320320ae9d4794aaea56a5d997c56eb7fdb9434f45955c'
 $checksumType64 = 'sha256'
 
 $packageArgs = @{
